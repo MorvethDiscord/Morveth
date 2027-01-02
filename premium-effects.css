@@ -110,7 +110,7 @@ body.mv-cursor-hover .mv-cursor-ring{
   background:radial-gradient(circle,rgba(255,71,98,.12),rgba(255,71,98,.035) 65%,transparent 72%);
   box-shadow:0 0 35px rgba(255,58,86,.26),inset 0 0 18px rgba(255,58,86,.1);
 }
-body.mv-cursor-hover .mv-cursor-dot{transform:scale(1.45)}
+body.mv-cursor-hover .mv-cursor-dot{scale:1.45}
 body.mv-cursor-press .mv-cursor-ring{scale:.76}
 body.mv-cursor-hidden .mv-cursor{opacity:0}
 
