@@ -1,0 +1,102 @@
+/* MORVETH GLOBAL SERVER PROFILE */
+.mv-server-profile{position:fixed;right:24px;bottom:22px;z-index:15000;font-family:var(--font,Arial,sans-serif)}
+.mv-profile-trigger{
+  display:flex;align-items:center;gap:11px;min-height:58px;padding:7px 15px 7px 8px;
+  border:1px solid rgba(255,255,255,.13);border-radius:17px;
+  background:linear-gradient(135deg,rgba(25,19,24,.96),rgba(10,10,14,.96));
+  color:#f7f3f5;box-shadow:0 12px 38px rgba(0,0,0,.38),0 0 28px rgba(227,38,59,.1);
+  backdrop-filter:blur(18px);cursor:pointer;transition:border-color .22s,transform .22s,box-shadow .22s;
+}
+.mv-profile-trigger:hover,.mv-profile-trigger[aria-expanded="true"]{
+  border-color:rgba(255,91,113,.55);transform:translateY(-3px);
+  box-shadow:0 16px 44px rgba(0,0,0,.44),0 0 32px rgba(227,38,59,.18)
+}
+.mv-profile-trigger:focus-visible,.mv-profile-panel a:focus-visible{
+  outline:2px solid #ff7185;outline-offset:4px
+}
+.mv-profile-trigger img{
+  display:block;width:42px;height:42px;flex:none;object-fit:cover;border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;background:#09090c
+}
+.mv-profile-trigger-copy{display:grid;gap:2px;text-align:left}
+.mv-profile-trigger-copy strong{font:800 11px/1.2 var(--display,Arial,sans-serif);letter-spacing:.15em}
+.mv-profile-trigger-copy small{color:#a9a0a8;font-size:9px;letter-spacing:.08em}
+.mv-profile-trigger-chevron{margin-left:7px;color:#ff7185;font-size:17px;transition:transform .22s}
+.mv-profile-trigger[aria-expanded="true"] .mv-profile-trigger-chevron{transform:rotate(180deg)}
+.mv-profile-panel{
+  position:absolute;right:0;bottom:72px;width:min(360px,calc(100vw - 28px));overflow:hidden;
+  border:1px solid rgba(255,255,255,.13);border-radius:20px;
+  background:linear-gradient(155deg,rgba(22,17,23,.98),rgba(9,9,13,.99));
+  box-shadow:0 24px 80px rgba(0,0,0,.58),0 0 55px rgba(227,38,59,.12);
+  backdrop-filter:blur(22px);transform-origin:bottom right;
+  animation:mv-profile-in .28s cubic-bezier(.2,.8,.2,1) both
+}
+.mv-profile-panel[hidden]{display:none!important}
+@keyframes mv-profile-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.mv-profile-cover{
+  position:relative;height:104px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 12%,rgba(255,75,101,.3),transparent 48%),
+    radial-gradient(ellipse at 10% 100%,rgba(135,15,43,.3),transparent 48%),
+    linear-gradient(125deg,#1b0b12,#0e0d12 62%,#170b12)
+}
+.mv-profile-cover::before{
+  position:absolute;inset:-40%;content:"";opacity:.36;
+  background:linear-gradient(120deg,transparent 44%,rgba(255,255,255,.12) 50%,transparent 56%);
+  transform:translateX(-35%);animation:mv-profile-shine 7s ease-in-out infinite
+}
+.mv-profile-cover::after{
+  position:absolute;inset:0;content:"";
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:35px 35px;mask-image:linear-gradient(90deg,black,transparent)
+}
+@keyframes mv-profile-shine{50%,100%{transform:translateX(35%)}}
+.mv-profile-cover-label{
+  position:absolute;right:15px;top:14px;z-index:1;color:rgba(255,216,222,.66);
+  font:800 8px/1 var(--display,Arial,sans-serif);letter-spacing:.19em
+}
+.mv-profile-main{position:relative;padding:0 19px 18px}
+.mv-profile-avatar{
+  position:relative;width:72px;height:72px;margin-top:-39px;overflow:hidden;
+  border:3px solid #111015;border-radius:19px;background:#09090c;
+  box-shadow:0 0 0 1px rgba(255,105,125,.62),0 10px 30px rgba(0,0,0,.38)
+}
+.mv-profile-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.mv-profile-title-row{display:flex;align-items:center;gap:9px;margin-top:12px}
+.mv-profile-title{color:#fff;font:800 19px/1.1 var(--display,Arial,sans-serif);letter-spacing:-.04em}
+.mv-profile-label{
+  padding:4px 7px;border:1px solid rgba(255,96,117,.24);border-radius:6px;
+  background:rgba(227,38,59,.1);color:#ff8998;font:800 7px/1 var(--display,Arial,sans-serif);letter-spacing:.11em
+}
+.mv-profile-description{margin-top:8px;color:#aaa2ad;font-size:11px;line-height:1.75}
+.mv-profile-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.mv-profile-tags span{
+  padding:5px 8px;border:1px solid rgba(255,255,255,.08);border-radius:7px;
+  background:rgba(255,255,255,.035);color:#c9c1cb;font:800 7px/1 var(--display,Arial,sans-serif);letter-spacing:.09em
+}
+.mv-profile-divider{height:1px;margin:16px 0 13px;background:rgba(255,255,255,.08)}
+.mv-profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mv-profile-actions a{
+  display:flex;min-height:40px;align-items:center;justify-content:center;gap:8px;
+  padding:0 10px;border:1px solid rgba(255,255,255,.1);border-radius:9px;
+  background:rgba(255,255,255,.035);color:#e9e2e9;font-size:9px;font-weight:900;
+  transition:background .2s,border-color .2s,transform .2s
+}
+.mv-profile-actions a:first-child{border-color:rgba(227,38,59,.35);background:linear-gradient(110deg,rgba(227,38,59,.22),rgba(146,18,43,.16));color:#fff}
+.mv-profile-actions a:hover{transform:translateY(-2px);border-color:rgba(255,103,123,.55);background:rgba(227,38,59,.12)}
+.mv-profile-actions a span{color:#ff8493;font-size:13px}
+.mv-profile-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#68616d;font:700 7px/1.5 var(--display,Arial,sans-serif);letter-spacing:.12em}
+.mv-profile-close{position:absolute;right:12px;top:12px;z-index:2;display:grid;width:28px;height:28px;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:8px;background:rgba(0,0,0,.27);color:#eee;cursor:pointer;font-size:15px}
+.mv-profile-close:hover{border-color:rgba(255,100,120,.5);background:rgba(227,38,59,.16)}
+@media(max-width:540px){
+  .mv-server-profile{right:12px;bottom:12px}
+  .mv-profile-trigger{min-height:52px;padding:6px 11px 6px 6px;border-radius:15px}
+  .mv-profile-trigger img{width:38px;height:38px;border-radius:11px}
+  .mv-profile-trigger-copy strong{font-size:10px}
+  .mv-profile-trigger-copy small{font-size:8px}
+  .mv-profile-panel{bottom:64px;right:0;width:min(360px,calc(100vw - 24px))}
+}
+@media(prefers-reduced-motion:reduce){
+  .mv-profile-panel,.mv-profile-cover::before{animation:none!important}
+  .mv-profile-trigger,.mv-profile-actions a{transition:none}
+}
