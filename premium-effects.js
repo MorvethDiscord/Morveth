@@ -86,7 +86,10 @@
     };
 
     const place = (node, x, y) => {
-      node.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      // Keep pointer coordinates separate from CSS transforms/scales.
+      // This prevents hover/click animations from replacing the position transform.
+      node.style.left = x + 'px';
+      node.style.top = y + 'px';
     };
 
     const drawCursor = () => {
