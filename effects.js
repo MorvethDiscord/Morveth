@@ -113,6 +113,17 @@
     document.body.classList.remove('leaving');
     transition.classList.remove('is-active');
   });
+
+  // Yazıların arkasında yumuşak kar.
+  const canvas = document.getElementById('snow'), ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+  let W, H, flakes;
+  const flake = () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: (1 + Math.random() * 3) * KAR.boyut,
+    v: (.25 + Math.random() * .6) * KAR.hiz,
+    p: Math.random() * 6.28, a: .2 + Math.random() * .5
+  });
   const resize = () => {
     const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
