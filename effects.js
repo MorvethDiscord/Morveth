@@ -27,7 +27,7 @@
   if (location.hash === '#ara') document.getElementById('commandSearch')?.focus();
 
   // Kartlarda imleci izleyen ışık
-  if (fine) document.querySelectorAll('.feature-card,.workflow-main,.workflow-side,.security-console,.ai-card,.plus-card,.doc-card,.faq-item').forEach(card => {
+  if (fine) document.querySelectorAll('.feature-card,.platform-card,.status-metric,.metric,.module-row,.setting-row,.workflow-main,.workflow-side,.security-console,.ai-card,.plus-card,.doc-card,.faq-item,.log-chip,.security-module').forEach(card => {
     card.classList.add('spot');
     const light = card.appendChild(Object.assign(document.createElement('span'), { className: 'spotlight' }));
     light.setAttribute('aria-hidden', 'true');
@@ -72,20 +72,47 @@
     setTimeout(type, 2000);
   }
 
-  // Sayfa geçişi
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || a.target || e.button || e.metaKey || e.ctrlKey || e.shiftKey || !/^[\w-]+\.html$/.test(a.getAttribute('href'))) return;
-    e.preventDefault(); document.body.classList.add('leaving');
-    setTimeout(() => { location.href = a.href; }, 220);
-  });
-  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+  // Full-screen page transition for same-origin navigation.
+  const transition = document.createElement('div');
+  transition.className = 'page-transition';
+  transition.setAttribute('aria-hidden', 'true');
+  const transitionCore = document.createElement('div');
+  transitionCore.className = 'page-transition-core';
+  const transitionMark = document.createElement('span');
+  transitionMark.className = 'page-transition-mark';
+  transitionMark.textContent = 'M';
+  const transitionLabel = document.createElement('span');
+  transitionLabel.className = 'page-transition-label';
+  transitionLabel.textContent = 'MORVETH / CONTROL TRANSFER';
+  const transitionLine = document.createElement('span');
+  transitionLine.className = 'page-transition-line';
+  transitionCore.append(transitionMark, transitionLabel, transitionLine);
+  transition.append(transitionCore);
+  document.body.append(transition);
 
-  // Yazıların arkasında yumuşak kar
-  const canvas = document.getElementById('snow'), ctx = canvas?.getContext('2d');
-  if (!ctx) return;
-  let W, H, flakes;
-  const flake = () => ({ x: Math.random() * W, y: Math.random() * H, r: (1 + Math.random() * 3) * KAR.boyut, v: (.25 + Math.random() * .6) * KAR.hiz, p: Math.random() * 6.28, a: .2 + Math.random() * .5 });
+  let navigationTimer = 0;
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link || event.defaultPrevented || document.body.classList.contains('leaving') ||
+        link.target || link.hasAttribute('download') || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    let destination;
+    try { destination = new URL(link.href, location.href); } catch (_) { return; }
+    if (destination.origin !== location.origin || !['http:', 'https:'].includes(destination.protocol)) return;
+    if (destination.pathname === location.pathname && destination.search === location.search) return;
+
+    event.preventDefault();
+    document.body.classList.add('leaving');
+    transition.classList.add('is-active');
+    navigationTimer = window.setTimeout(() => location.assign(destination.href), 410);
+  });
+
+  addEventListener('pageshow', () => {
+    window.clearTimeout(navigationTimer);
+    document.body.classList.remove('leaving');
+    transition.classList.remove('is-active');
+  });
   const resize = () => {
     const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
