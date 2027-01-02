@@ -91,3 +91,49 @@ h1 em,h2 em{font-style:normal;color:transparent;background:linear-gradient(95deg
   .site-add-bot-link{display:none!important}
   .nav-links{gap:18px}
 }
+
+
+/* MORVETH — platform overview section */
+.platform-deck{padding:104px 0 22px}
+.platform-deck-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:42px;margin-bottom:30px}
+.platform-deck-heading h2{max-width:700px;margin-top:15px;font-size:clamp(36px,4.8vw,58px);line-height:1.06}
+.platform-deck-heading>p{max-width:390px;padding-bottom:5px;color:#9b95a0;font-size:13px;line-height:1.9}
+.platform-deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.platform-card{position:relative;isolation:isolate;display:flex;min-height:300px;flex-direction:column;align-items:flex-start;padding:23px;border:1px solid rgba(255,255,255,.085);border-radius:17px;background:linear-gradient(145deg,rgba(25,24,30,.94),rgba(13,12,16,.96));overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.platform-card::before{position:absolute;z-index:-1;right:-80px;top:70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(227,38,59,.15),transparent 68%);content:"";opacity:.65;transition:transform .35s ease,opacity .35s ease}
+.platform-card::after{position:absolute;z-index:-1;right:18px;bottom:15px;color:rgba(255,255,255,.035);font:700 100px/1 var(--display);letter-spacing:-.1em;content:"M"}
+.platform-card:hover{transform:translateY(-6px);border-color:rgba(227,38,59,.34);box-shadow:0 20px 55px rgba(0,0,0,.25)}
+.platform-card:hover::before{transform:scale(1.35);opacity:1}
+.platform-card-meta{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;color:#a49da8;font:800 8px/1.4 var(--display);letter-spacing:.13em}
+.platform-card-state{color:#e87986;font-size:7px;text-align:right}
+.platform-card-icon{display:grid;width:49px;height:49px;place-items:center;margin:31px 0 19px;border:1px solid rgba(237,83,102,.2);border-radius:14px;background:rgba(227,38,59,.09);color:#ff8492;font-size:23px;box-shadow:0 8px 30px rgba(227,38,59,.08)}
+.platform-card h3{margin-bottom:9px;font-size:22px;letter-spacing:-.045em}
+.platform-card p{max-width:340px;color:#9a949f;font-size:11px;line-height:1.85}
+.platform-card-link{display:inline-flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px;color:#ff8290;font-size:10px;font-weight:900;transition:gap .2s ease}
+.platform-card-link span{font-size:15px}
+.platform-card-link:hover{gap:17px}
+.platform-deck-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:14px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.07);color:#7e7783;font:800 8px/1.5 var(--display);letter-spacing:.14em}
+.platform-deck-foot>span{display:inline-flex;align-items:center;gap:9px}
+.platform-deck-foot>span i{width:6px;height:6px;border-radius:50%;background:#e64a60;box-shadow:0 0 13px rgba(230,74,96,.7)}
+.platform-deck-foot a{color:#c5bec9;letter-spacing:.02em;transition:color .2s}
+.platform-deck-foot a:hover{color:#ff8290}
+.platform-deck-foot a span{margin-left:7px;color:#ff8290;font-size:14px}
+:where(a,button,input,summary):focus-visible{outline:2px solid #ff7485;outline-offset:4px}
+@media(max-width:900px){
+  .platform-deck-heading{align-items:flex-start;flex-direction:column;gap:15px}
+  .platform-deck-heading>p{max-width:620px}
+  .platform-card{min-height:315px;padding:19px}
+  .platform-card h3{font-size:19px}
+}
+@media(max-width:640px){
+  .platform-deck{padding:78px 0 12px}
+  .platform-deck-grid{grid-template-columns:1fr}
+  .platform-card{min-height:255px;padding:21px}
+  .platform-card-icon{margin:23px 0 15px}
+  .platform-card h3{font-size:21px}
+  .platform-deck-foot{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .platform-card,.platform-card::before,.platform-card-link{transition:none}
+  .platform-card:hover{transform:none}
+}
